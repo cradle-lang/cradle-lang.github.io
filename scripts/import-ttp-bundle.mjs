@@ -39,7 +39,8 @@ export async function importTtpBundle({siteRoot = root, bundle, expectedRevision
   const manifestFile = await safePath(siteRoot, 'library/ttp-library.json');
   const previousText = await readFile(manifestFile, 'utf8').catch(error => {if (error.code === 'ENOENT') return null; throw error;});
   const previous = previousText ? JSON.parse(previousText) : null;
-  if (previous && (previous.schemaVersion !== 1 || previous.sourceRepository !== ttpRepository || !Array.isArray(previous.entries) || previous.entries.some(entry => !idPattern.test(entry.id)))) throw new Error('Invalid previous TTP sync manifest');
+  // Accept the legacy catalog for migration; incoming bundles must use the current repository.
+  if (previous && (previous.schemaVersion !== 1 || ![ttpRepository, 'cradle-lang/cradle-lib'].includes(previous.sourceRepository) || !Array.isArray(previous.entries) || previous.entries.some(entry => !idPattern.test(entry.id)))) throw new Error('Invalid previous TTP sync manifest');
   const seen = new Set(), plans = [], entries = [];
   for (const entry of bundle.entries) {
     if (!entry || !idPattern.test(entry.id) || !/^T\d{4}(?:\.\d{3})?$/.test(entry.module) || entry.id !== `ttp-${entry.module.toLowerCase().replaceAll('.', '-')}` || seen.has(entry.id)) throw new Error('Invalid/duplicate TTP identity');

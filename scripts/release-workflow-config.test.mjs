@@ -75,3 +75,21 @@ test('archives release notes with each outgoing documentation version', async ()
   );
   assert.match(workflow, /git add -- "\$release_notes_data"/u);
 });
+
+test('all generated-site link checks use the cross-repository token and retain failures', async () => {
+  const {load} = await import('js-yaml');
+  let count = 0;
+  for (const file of ['.github/workflows/links.yml', WORKFLOW_PATH]) {
+    const workflow = load(await fs.readFile(file, 'utf8'));
+    for (const job of Object.values(workflow.jobs)) {
+      for (const step of job.steps || []) {
+        if (step.uses !== 'lycheeverse/lychee-action@v2') continue;
+        count++;
+        assert.equal(step.with.token, '$' + '{{ secrets.CRADLE_LANG_TOKEN || github.token }}');
+        assert.equal(step.with.fail, true);
+        assert.doesNotMatch(step.with.args, /--accept|--exclude/);
+      }
+    }
+  }
+  assert.equal(count, 3);
+});

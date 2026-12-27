@@ -117,8 +117,8 @@ test('module links survive a catalog generated without optional source URLs', ()
     ],
   };
   const result = mergeResources([], documents);
-  assert.equal(result.configurations[0].sourceUrl, 'https://github.com/cradle-lang/cradle-lib/tree/main/configs/win-tellerApp');
-  assert.equal(result.heuristics[0].sourceUrl, 'https://github.com/cradle-lang/cradle-lib/tree/main/heuristics/ttp/T1053.003');
+  assert.equal(result.configurations[0].sourceUrl, 'https://github.com/cradle-lang/cradle-lib-config/tree/main/configs/win-tellerApp');
+  assert.equal(result.heuristics[0].sourceUrl, 'https://github.com/cradle-lang/cradle-lib-heuristic/tree/main/heuristics/ttp/T1053.003');
   assert.equal(result.heuristics[1].sourceUrl, 'https://github.com/cradle-lang/cradle-lib-cve/tree/main/CVE-2024-1086');
 });
 
@@ -203,7 +203,7 @@ test('configuration and heuristic imports preserve files and link them from draf
       assert.match(markdown, /draft: true/);
       assert.ok(markdown.includes(`](./assets/${encodeURIComponent(filename)})`));
       if (kind === 'configuration') assert.ok(markdown.includes(`config: ${slug}`));
-      else assert.match(markdown, /framework: cwe\nidentifier: CWE-89/);
+      else assert.match(markdown, /framework: cwe\r?\nidentifier: CWE-89/);
       await writeFile(source, 'changed');
       await assert.rejects(createLibraryEntry(kind, source, {root: temporary}), /EEXIST/);
       assert.deepEqual(await readFile(path.join(folder, 'assets', filename)), content);

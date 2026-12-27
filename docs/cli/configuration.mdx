@@ -30,8 +30,8 @@ When `--config` is not supplied, CradleXC uses the first configuration file it f
 ## Complete example
 
 ```toml
-config_dir = "https://github.com/cradle-lang/cradle-lib"
-heuristics_dir = "https://github.com/cradle-lang/cradle-lib"
+config_dir = "https://github.com/cradle-lang/cradle-lib-config"
+heuristics_dir = "https://github.com/cradle-lang/cradle-lib-heuristic"
 artifact_repo = "https://artifacts.example.org"
 artifact_dir = "/home/user/artifact"
 dataset_dir = "/opt/cxc/dataset"
@@ -64,10 +64,11 @@ provider = "libvirt"
 
 `config_dir` supplies the implementation for each instance `config()` entry. `heuristics_dir` supplies implementation content for instance heuristics. Each value can be either a local directory or a Git URL.
 
-The built-in default for both settings is:
+Configure the separate content repositories explicitly:
 
-```text
-https://github.com/cradle-lang/cradle-lib
+```toml
+config_dir = "https://github.com/cradle-lang/cradle-lib-config"
+heuristics_dir = "https://github.com/cradle-lang/cradle-lib-heuristic"
 ```
 
 When a Git URL is configured, CradleXC fetches the referenced content into its local cache as needed by `build`, `rebuild`, and other generation workflows. The `config_dir` and `heuristics_dir` values may point to the same repository.

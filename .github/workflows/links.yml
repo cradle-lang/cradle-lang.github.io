@@ -40,6 +40,8 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
+          # Cross-repository access is required for the library repositories.
+          token: ${{ secrets.CRADLE_LANG_TOKEN || github.token }}
           args: >-
             --verbose
             --no-progress

@@ -524,7 +524,7 @@ than opening raw source. Library articles do not display an editing link.
 ## Validated TTP library sync
 
 TTP implementations and articles are authored under `heuristics/ttp/` in
-cradle-lang/cradle-lib. Successful full main validation exports `website-ttps`
+cradle-lang/cradle-lib-heuristic. Successful full main validation exports `website-ttps`
 and notifies `.github/workflows/sync-ttp-library.yml`. The receiver verifies the
 source and artifact, imports articles with commit-pinned module links, tests and
 builds the website, and opens/updates the `ttp-library-sync` review PR.
@@ -541,7 +541,7 @@ See the [TTP contributor guide](../docs/guides/contribute-ttp.mdx).
 ## Validated configuration library sync
 
 Configuration implementations and articles are authored under `configs/` in
-cradle-lang/cradle-lib. Contributors import with
+cradle-lang/cradle-lib-config. Contributors import with
 `npm run library:new -- configuration <name> --from <folder> --generate-index`
 using the configuration template. `validate-configs.yml` exports the separate
 `website-configurations` artifact and requests `sync-config-library.yml` after
@@ -551,7 +551,7 @@ The receiver verifies workflow/repository/revision/artifact/freshness, imports
 only articles and commit-pinned module links, tests and builds the website, then
 opens/updates `configuration-library-sync`. It commits configuration `index.md`
 files and `library/configuration-library.json`. Implementation files remain in
-cradle-lib. Removed managed entries are drafted; manual configurations, TTPs,
+cradle-lib-config. Removed managed entries are drafted; manual configurations, TTPs,
 CVEs and scenarios are preserved. Existing configuration routes remain unchanged.
 
 Merge the receiver before the source automation, then review the generated content

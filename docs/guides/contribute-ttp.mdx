@@ -8,7 +8,7 @@ sidebar_position: 12
 
 Add an existing TTP implementation to the
 [TTP library](/collection/?section=heuristics&framework=ttp) through
-[cradle-lang/cradle-lib](https://github.com/cradle-lang/cradle-lib).
+[cradle-lang/cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic).
 
 By the end of this guide, you will:
 
@@ -35,7 +35,7 @@ You need:
 - Permission to redistribute the implementation and its assets.
 - An OpenAI-compatible LLM server configured for article generation.
 
-Run all commands from the **cradle-lib repository root** unless stated
+Run all commands from the **cradle-lib-heuristic repository root** unless stated
 otherwise. Each module belongs under `heuristics/ttp/`, for example
 `heuristics/ttp/T1105/`. Use an ATT&CK technique or sub-technique ID such as
 `T1105` or `T1053.003`; the ID in
@@ -69,21 +69,21 @@ this guide is an example.
 
 ## 1. Set up the repository
 
-Fork [cradle-lib](https://github.com/cradle-lang/cradle-lib) if you do not
+Fork [cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic) if you do not
 have write access. Replace `YOUR-GITHUB-USERNAME` with your account; contributors
 with write access can clone upstream instead.
 
 These commands work in PowerShell, Bash and Zsh:
 
 ```sh
-git clone https://github.com/YOUR-GITHUB-USERNAME/cradle-lib.git
-cd cradle-lib
+git clone https://github.com/YOUR-GITHUB-USERNAME/cradle-lib-heuristic.git
+cd cradle-lib-heuristic
 git switch -c add-my-ttp
 npm ci
 ```
 
 For an existing checkout, start from an up-to-date `main` and create a
-contribution branch. TTP implementations are maintained in cradle-lib;
+contribution branch. TTP implementations are maintained in cradle-lib-heuristic;
 configuration modules and CVE heuristics are separate contributions.
 
 ### Configure article generation once
@@ -121,7 +121,7 @@ REMOTE_LLM_API_KEY="your-key-here"
 
 The endpoint must support OpenAI-compatible Chat Completions. Connection options
 and recovery details are in the
-[maintainer reference](https://github.com/cradle-lang/cradle-lib/blob/cee54d8026c8fed10d85016fd04ffd9be1cb715e/docs/automation.md).
+[maintainer reference](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/docs/automation.md).
 
 :::warning Credentials and module content
 Never commit `.env` or put credentials inside module files. Selected module text
@@ -185,7 +185,7 @@ npm run library:new -- ttp T1105 --from "$HOME/Downloads/MyTtp" --generate-index
 The command copies the module into `heuristics/ttp/` as a new module folder and generates its
 article from the supplied README, manifest and implementation. It uses the
 [website's heuristic template](https://github.com/cradle-lang/cradle-lang.github.io/blob/main/library/_templates/heuristic/index.md),
-with a portable copy at `library/_templates/heuristic/index.md` in cradle-lib.
+with a portable copy at `library/_templates/heuristic/index.md` in cradle-lib-heuristic.
 The generator fills in the TTP identity automatically.
 
 You should now have:
@@ -253,7 +253,7 @@ same commit.
 
 The website receives **`index.md` and the module-folder link**, with internal
 identity/provenance metadata. Manifests, Ansible templates, scripts and binaries
-stay in cradle-lib; they are not copied into the website.
+stay in cradle-lib-heuristic; they are not copied into the website.
 
 ## 5. Open a draft PR
 
@@ -277,7 +277,7 @@ git commit -m "Add TTP module and documentation"
 git push -u origin add-my-ttp
 ```
 
-Open a pull request targeting **`cradle-lang/cradle-lib`'s `main`** and select
+Open a pull request targeting **`cradle-lang/cradle-lib-heuristic`'s `main`** and select
 **Create draft pull request**. Describe the module, included files, requirements,
 checks actually run and known limitations. Mark it ready for review when the
 contribution and its CI checks are ready.
@@ -318,6 +318,6 @@ article path would be `/library/heuristics/ttp-t1105`; use your actual ID.
 | A local article link fails validation | Use an existing file or directory inside the TTP module and check its spelling and case. |
 | The TTP does not appear on the website | Check `draft: false`, source validation, the website review PR and Pages deployment status. |
 
-See [cradle-lib's contributor guide](https://github.com/cradle-lang/cradle-lib/blob/cee54d8026c8fed10d85016fd04ffd9be1cb715e/CONTRIBUTING.md)
+See [cradle-lib-heuristic's contributor guide](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/CONTRIBUTING.md)
 for the source instructions. Integration setup and recovery are in the
-[maintainer reference](https://github.com/cradle-lang/cradle-lib/blob/cee54d8026c8fed10d85016fd04ffd9be1cb715e/docs/automation.md).
+[maintainer reference](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/docs/automation.md).
