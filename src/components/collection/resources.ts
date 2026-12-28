@@ -48,7 +48,7 @@ export function mergeResources(libraryScenarios: LibraryScenario[], documents: D
       description: article.description,
       docUrl: article.docUrl,
       sourceUrl: article.sourceUrl || (type.toLowerCase() === 'cve'
-        ? `https://github.com/cradle-lang/cradle-lib-cve/tree/main/${encodeURIComponent(value)}`
+        ? `https://github.com/cradle-lang/cradle-lib-heuristic/tree/main/${encodeURIComponent(value)}`
         : `https://github.com/cradle-lang/cradle-lib-heuristic/tree/main/heuristics/${encodeURIComponent(type.toLowerCase())}/${encodeURIComponent(value)}`),
       usages,
       scenarios: libraryScenarios.filter((scenario) => usages.some((usage) => usage.scenario.id === scenario.id)),

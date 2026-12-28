@@ -3,7 +3,7 @@
 ## Automatic CVE documentation imports
 
 `Sync validated CVE library` receives `cve-library-updated` from
-`cradle-lang/cradle-lib-cve`, which is the CVE authoring source. Its old mirror
+`cradle-lang/cradle-lib-heuristic`, which is the CVE authoring source. Its old mirror
 job from cradle-lib is removed by the companion source change. Configurations,
 TTPs and scenario synchronization retain their existing workflows.
 
@@ -18,7 +18,7 @@ and provenance metadata for automation. No module implementation files are copie
 Imported
 articles go to `library/heuristics/cve-cve-YYYY-NNNN/index.md`; provenance and the
 catalogue go to `library/cve-library.json`. Runtime templates/assets remain in
-cradle-lib-cve, with article links pinned to its source commit. `draft: true`
+cradle-lib-heuristic, with article links pinned to its source commit. `draft: true`
 entries stay out of the public collection. Missing previously managed CVEs are
 drafted to retire them while retaining assets; manual articles and TTPs are not
 retired. Existing matching CVE articles migrate on first sync.
@@ -29,7 +29,7 @@ branch `cve-library-sync`. Merge it to publish through the Pages workflow.
 CI checks documentation/module structure, not provisioning/runtime behavior.
 
 Merge this receiver before the companion source workflows. Configure
-`CRADLE_LANG_TOKEN` here with Actions/Contents read on cradle-lib-cve and
+`CRADLE_LANG_TOKEN` here with Actions/Contents read on cradle-lib-heuristic and
 Contents/Pull requests write on this repository. The source repository needs the
 same secret with Contents write here to dispatch the update. The code does not
 create secrets or repository rules; require source validation and website build
@@ -54,7 +54,7 @@ npm run build
 
 The single contributor command with `--generate-index` and the heuristic template
 are documented in
-[cradle-lib-cve/CONTRIBUTING.md](https://github.com/cradle-lang/cradle-lib-cve/blob/main/CONTRIBUTING.md).
+[cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic).
 
 ## Automatic imports from scenario-lib
 

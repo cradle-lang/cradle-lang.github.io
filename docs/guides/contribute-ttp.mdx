@@ -119,9 +119,9 @@ REMOTE_LLM_MODEL="your-model-name"
 REMOTE_LLM_API_KEY="your-key-here"
 ```
 
-The endpoint must support OpenAI-compatible Chat Completions. Connection options
-and recovery details are in the
-[maintainer reference](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/docs/automation.md).
+The endpoint must support OpenAI-compatible Chat Completions. Consult the documentation
+available in [cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic)
+for connection options and recovery details.
 
 :::warning Credentials and module content
 Never commit `.env` or put credentials inside module files. Selected module text
@@ -318,6 +318,6 @@ article path would be `/library/heuristics/ttp-t1105`; use your actual ID.
 | A local article link fails validation | Use an existing file or directory inside the TTP module and check its spelling and case. |
 | The TTP does not appear on the website | Check `draft: false`, source validation, the website review PR and Pages deployment status. |
 
-See [cradle-lib-heuristic's contributor guide](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/CONTRIBUTING.md)
-for the source instructions. Integration setup and recovery are in the
-[maintainer reference](https://github.com/cradle-lang/cradle-lib-heuristic/blob/main/docs/automation.md).
+For source contribution instructions, integration setup and recovery, consult
+the documentation available in
+[cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic).
