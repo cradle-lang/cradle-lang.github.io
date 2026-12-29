@@ -39,7 +39,8 @@ export async function importConfigBundle({siteRoot = root, bundle, expectedRevis
   const manifestFile = await safePath(siteRoot, 'library/configuration-library.json');
   const previousText = await readFile(manifestFile, 'utf8').catch(error => {if (error.code === 'ENOENT') return null; throw error;});
   const previous = previousText ? JSON.parse(previousText) : null;
-  if (previous && (previous.schemaVersion !== 1 || previous.sourceRepository !== configRepository || !Array.isArray(previous.entries) || previous.entries.some(entry => !idPattern.test(entry.id)))) throw new Error('Invalid previous configuration sync manifest');
+  // Accept the legacy catalog for migration; incoming bundles must use the current repository.
+  if (previous && (previous.schemaVersion !== 1 || ![configRepository, 'cradle-lang/cradle-lib'].includes(previous.sourceRepository) || !Array.isArray(previous.entries) || previous.entries.some(entry => !idPattern.test(entry.id)))) throw new Error('Invalid previous configuration sync manifest');
   const seen = new Set(), plans = [], entries = [];
   for (const entry of bundle.entries) {
     if (!entry || !idPattern.test(entry.id) || !/^[A-Za-z0-9]+(?:[-_.][A-Za-z0-9]+)*$/.test(entry.module) || entry.id !== entry.module.toLowerCase().replace(/[_.]/g, '-') || seen.has(entry.id)) throw new Error('Invalid/duplicate configuration identity');

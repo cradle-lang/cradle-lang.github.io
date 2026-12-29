@@ -8,7 +8,7 @@ sidebar_position: 10
 
 Add a working configuration to the
 [Configurations library](/collection/?section=configurations) through
-[cradle-lang/cradle-lib](https://github.com/cradle-lang/cradle-lib).
+[cradle-lang/cradle-lib-config](https://github.com/cradle-lang/cradle-lib-config).
 You import the implementation, generate and review its article, and open a source
 PR. After approval, automation prepares a separate website PR for publication.
 
@@ -24,7 +24,7 @@ You need Git, Node.js **22 or newer**, npm, a GitHub account, your implementatio
 and an OpenAI-compatible LLM server for article generation. Include only files
 you have permission to redistribute.
 
-Run commands from the **cradle-lib repository root**. Modules belong under
+Run commands from the **cradle-lib-config repository root**. Modules belong under
 `configs/<name>/`. Prefer lowercase names such as `linux-my-service`; existing
 mixed-case names retain their exact spelling in `config()` and source paths.
 
@@ -46,20 +46,19 @@ mixed-case names retain their exact spelling in `config()` and source paths.
 
 ## 1. Set up the repository
 
-Fork [cradle-lib](https://github.com/cradle-lang/cradle-lib) if you do not have
+Fork [cradle-lib-config](https://github.com/cradle-lang/cradle-lib-config) if you do not have
 write access. Replace `YOUR-GITHUB-USERNAME`; contributors with access can clone
 upstream instead.
 
 ```sh
-git clone https://github.com/YOUR-GITHUB-USERNAME/cradle-lib.git
-cd cradle-lib
+git clone https://github.com/YOUR-GITHUB-USERNAME/cradle-lib-config.git
+cd cradle-lib-config
 git switch -c add-my-configuration
 npm ci
 ```
 
 For an existing checkout, update `main` before creating your contribution branch.
-TTPs use `heuristics/ttp/` in the same repository; CVEs are authored separately in
-cradle-lib-cve.
+TTPs use `heuristics/ttp/` in cradle-lib-heuristic, which also hosts CVEs.
 
 ### Configure article generation once
 
@@ -138,7 +137,7 @@ This copies your module into `configs/linux-my-service/` and generates its
 `index.md` using the
 [configuration template](https://github.com/cradle-lang/cradle-lang.github.io/blob/main/library/_templates/configuration/index.md).
 A portable copy is included at `library/_templates/configuration/index.md` in
-cradle-lib. The exact configuration name is filled in automatically.
+cradle-lib-config. The exact configuration name is filled in automatically.
 
 ```text
 configs/linux-my-service/
@@ -192,7 +191,7 @@ a `configs/<name>/` link pinned to the validated source commit and rewrites
 relative article links to supporting files at the same commit.
 
 The website receives **`index.md` and the module-folder link**, with tracking
-metadata. Ansible templates, scripts and binary assets remain in cradle-lib.
+metadata. Ansible templates, scripts and binary assets remain in cradle-lib-config.
 
 ## 5. Open a draft source PR
 
@@ -213,7 +212,7 @@ git commit -m "Add configuration module and documentation"
 git push -u origin add-my-configuration
 ```
 
-Open a draft PR against **`cradle-lang/cradle-lib` → `main`**. Describe the behavior,
+Open a draft PR against **`cradle-lang/cradle-lib-config` → `main`**. Describe the behavior,
 included files, supported systems, checks actually run and known limitations.
 Mark it ready for review when complete.
 
@@ -255,4 +254,4 @@ routes are preserved, including lowercase routes for mixed-case source names.
 | The card does not appear | Check `draft: false`, source validation, website PR merge and Pages deployment. |
 
 Maintainer recovery and automation details are documented in `docs/automation.md`
-in the cradle-lib repository.
+in the cradle-lib-config repository.

@@ -23,7 +23,7 @@ test('trusts only successful full main validation, including manual recovery; re
   const run = {repository: {full_name: ttpRepository}, head_repository: {full_name: ttpRepository}, path: '.github/workflows/validate-ttps.yml', head_branch: 'main', event: 'push', status: 'completed', conclusion: 'success', head_sha: revision};
   assert.equal(verifyTtpRun(run), revision);
   assert.equal(verifyTtpRun({...run, event: 'workflow_dispatch'}), revision);
-  for (const patch of [{event: 'pull_request'}, {head_branch: 'feature'}, {head_repository: {full_name: 'someone/fork'}}, {path: '.github/workflows/other.yml'}, {conclusion: 'failure'}, {status: 'in_progress'}]) assert.throws(() => verifyTtpRun({...run, ...patch}));
+  for (const patch of [{event: 'pull_request'}, {head_branch: 'feature'}, {head_repository: {full_name: 'someone/fork'}}, {repository: {full_name: 'cradle-lang/cradle-lib'}}, {head_repository: {full_name: 'cradle-lang/cradle-lib'}}, {path: '.github/workflows/other.yml'}, {conclusion: 'failure'}, {status: 'in_progress'}]) assert.throws(() => verifyTtpRun({...run, ...patch}));
   assert.throws(() => verifyTtpRun(run, {repository: 'attacker/repo'}));
   assert.throws(() => verifyTtpRun(run, {revision: 'b'.repeat(40)}));
   for (const input of [0, -1, '1.1', '2;echo', undefined]) assert.throws(() => ttpRunId(input));
@@ -94,9 +94,9 @@ test('workflow verifies exact artifacts and freshness, scopes writes, and builds
   const workflow = load(await readFile(new URL('../.github/workflows/sync-ttp-library.yml', import.meta.url), 'utf8'));
   const steps = workflow.jobs.sync.steps;
   assert.ok(steps.find(step => step.id === 'source').with.script.includes('verifyTtpRun'));
-  assert.match(steps.find(step => step.id === 'source').with.script, /repo: 'cradle-lib'/);
-  assert.match(steps.find(step => step.id === 'freshness').with.script, /repo: 'cradle-lib'/);
-  assert.equal(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with.repository, 'cradle-lang/cradle-lib');
+  assert.match(steps.find(step => step.id === 'source').with.script, /repo: 'cradle-lib-heuristic'/);
+  assert.match(steps.find(step => step.id === 'freshness').with.script, /repo: 'cradle-lib-heuristic'/);
+  assert.equal(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with.repository, 'cradle-lang/cradle-lib-heuristic');
   assert.deepEqual(workflow.on.repository_dispatch.types, ['ttp-library-updated']);
   assert.ok(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with['artifact-ids']);
   const build = steps.findIndex(step => step.run?.includes('npm run build'));
@@ -119,4 +119,22 @@ test('sub-technique import preserves the identifier and migrates the existing hy
   assert.equal(entries[0].value, technique);
   const bad = structuredClone(value); bad.entries[0].id = 'ttp-t1053.003';
   await assert.rejects(receive(root, bad), /identity/);
+});
+
+test('migrates the legacy catalog on a validated import and rejects legacy incoming bundles', async t => {
+  const root = await fixture(t);
+  await receive(root);
+  const manifest = path.join(root, 'library/ttp-library.json');
+  const article = path.join(root, 'library/heuristics', id, 'index.md');
+  for (const file of [manifest, article]) {
+    const text = await readFile(file, 'utf8');
+    await writeFile(file, text.replaceAll('cradle-lib-heuristic', 'cradle-lib'));
+  }
+  await assert.rejects(receive(root, {...bundle(), sourceRepository: 'cradle-lang/cradle-lib'}), /identity/);
+  const result = await receive(root, {...bundle(), entries: []});
+  assert.deepEqual(result.retired, [id]);
+  assert.equal(result.manifest.sourceRepository, 'cradle-lang/cradle-lib-heuristic');
+  assert.match(await readFile(article, 'utf8'), /draft: true/);
+  await receive(root);
+  assert.equal((await readLibrary(root)).heuristics[0].sourceUrl, bundle().entries[0].sourceUrl);
 });

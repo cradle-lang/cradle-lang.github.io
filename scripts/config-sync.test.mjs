@@ -23,7 +23,7 @@ test('trusts only successful full main validation, including manual recovery; re
   const run = {repository: {full_name: configRepository}, head_repository: {full_name: configRepository}, path: '.github/workflows/validate-configs.yml', head_branch: 'main', event: 'push', status: 'completed', conclusion: 'success', head_sha: revision};
   assert.equal(verifyConfigRun(run), revision);
   assert.equal(verifyConfigRun({...run, event: 'workflow_dispatch'}), revision);
-  for (const patch of [{event: 'pull_request'}, {head_branch: 'feature'}, {head_repository: {full_name: 'someone/fork'}}, {path: '.github/workflows/other.yml'}, {conclusion: 'failure'}, {status: 'in_progress'}]) assert.throws(() => verifyConfigRun({...run, ...patch}));
+  for (const patch of [{event: 'pull_request'}, {head_branch: 'feature'}, {head_repository: {full_name: 'someone/fork'}}, {repository: {full_name: 'cradle-lang/cradle-lib'}}, {head_repository: {full_name: 'cradle-lang/cradle-lib'}}, {path: '.github/workflows/other.yml'}, {conclusion: 'failure'}, {status: 'in_progress'}]) assert.throws(() => verifyConfigRun({...run, ...patch}));
   assert.throws(() => verifyConfigRun(run, {repository: 'attacker/repo'}));
   assert.throws(() => verifyConfigRun(run, {revision: 'b'.repeat(40)}));
   for (const input of [0, -1, '1.1', '2;echo', undefined]) assert.throws(() => configRunId(input));
@@ -94,9 +94,9 @@ test('workflow verifies exact artifacts and freshness, scopes writes, and builds
   const workflow = load(await readFile(new URL('../.github/workflows/sync-config-library.yml', import.meta.url), 'utf8'));
   const steps = workflow.jobs.sync.steps;
   assert.ok(steps.find(step => step.id === 'source').with.script.includes('verifyConfigRun'));
-  assert.match(steps.find(step => step.id === 'source').with.script, /repo: 'cradle-lib'/);
-  assert.match(steps.find(step => step.id === 'freshness').with.script, /repo: 'cradle-lib'/);
-  assert.equal(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with.repository, 'cradle-lang/cradle-lib');
+  assert.match(steps.find(step => step.id === 'source').with.script, /repo: 'cradle-lib-config'/);
+  assert.match(steps.find(step => step.id === 'freshness').with.script, /repo: 'cradle-lib-config'/);
+  assert.equal(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with.repository, 'cradle-lang/cradle-lib-config');
   assert.deepEqual(workflow.on.repository_dispatch.types, ['configuration-library-updated']);
   assert.ok(steps.find(step => step.uses?.startsWith('actions/download-artifact')).with['artifact-ids']);
   const build = steps.findIndex(step => step.run?.includes('npm run build'));
@@ -119,4 +119,22 @@ test('mixed-case module names preserve config identity and map to existing lower
   assert.equal(entries[0].key, name);
   const bad = structuredClone(value); bad.entries[0].id = 'win-tellerApp';
   await assert.rejects(receive(root, bad), /identity/);
+});
+
+test('migrates the legacy catalog on a validated import and rejects legacy incoming bundles', async t => {
+  const root = await fixture(t);
+  await receive(root);
+  const manifest = path.join(root, 'library/configuration-library.json');
+  const article = path.join(root, 'library/configurations', id, 'index.md');
+  for (const file of [manifest, article]) {
+    const text = await readFile(file, 'utf8');
+    await writeFile(file, text.replaceAll('cradle-lib-config', 'cradle-lib'));
+  }
+  await assert.rejects(receive(root, {...bundle(), sourceRepository: 'cradle-lang/cradle-lib'}), /identity/);
+  const result = await receive(root, {...bundle(), entries: []});
+  assert.deepEqual(result.retired, [id]);
+  assert.equal(result.manifest.sourceRepository, 'cradle-lang/cradle-lib-config');
+  assert.match(await readFile(article, 'utf8'), /draft: true/);
+  await receive(root);
+  assert.equal((await readLibrary(root)).configurations[0].sourceUrl, bundle().entries[0].sourceUrl);
 });

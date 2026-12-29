@@ -3,7 +3,7 @@
 ## Automatic CVE documentation imports
 
 `Sync validated CVE library` receives `cve-library-updated` from
-`cradle-lang/cradle-lib-cve`, which is the CVE authoring source. Its old mirror
+`cradle-lang/cradle-lib-heuristic`, which is the CVE authoring source. Its old mirror
 job from cradle-lib is removed by the companion source change. Configurations,
 TTPs and scenario synchronization retain their existing workflows.
 
@@ -18,7 +18,7 @@ and provenance metadata for automation. No module implementation files are copie
 Imported
 articles go to `library/heuristics/cve-cve-YYYY-NNNN/index.md`; provenance and the
 catalogue go to `library/cve-library.json`. Runtime templates/assets remain in
-cradle-lib-cve, with article links pinned to its source commit. `draft: true`
+cradle-lib-heuristic, with article links pinned to its source commit. `draft: true`
 entries stay out of the public collection. Missing previously managed CVEs are
 drafted to retire them while retaining assets; manual articles and TTPs are not
 retired. Existing matching CVE articles migrate on first sync.
@@ -29,7 +29,7 @@ branch `cve-library-sync`. Merge it to publish through the Pages workflow.
 CI checks documentation/module structure, not provisioning/runtime behavior.
 
 Merge this receiver before the companion source workflows. Configure
-`CRADLE_LANG_TOKEN` here with Actions/Contents read on cradle-lib-cve and
+`CRADLE_LANG_TOKEN` here with Actions/Contents read on cradle-lib-heuristic and
 Contents/Pull requests write on this repository. The source repository needs the
 same secret with Contents write here to dispatch the update. The code does not
 create secrets or repository rules; require source validation and website build
@@ -54,7 +54,7 @@ npm run build
 
 The single contributor command with `--generate-index` and the heuristic template
 are documented in
-[cradle-lib-cve/CONTRIBUTING.md](https://github.com/cradle-lang/cradle-lib-cve/blob/main/CONTRIBUTING.md).
+[cradle-lib-heuristic](https://github.com/cradle-lang/cradle-lib-heuristic).
 
 ## Automatic imports from scenario-lib
 
@@ -524,7 +524,7 @@ than opening raw source. Library articles do not display an editing link.
 ## Validated TTP library sync
 
 TTP implementations and articles are authored under `heuristics/ttp/` in
-cradle-lang/cradle-lib. Successful full main validation exports `website-ttps`
+cradle-lang/cradle-lib-heuristic. Successful full main validation exports `website-ttps`
 and notifies `.github/workflows/sync-ttp-library.yml`. The receiver verifies the
 source and artifact, imports articles with commit-pinned module links, tests and
 builds the website, and opens/updates the `ttp-library-sync` review PR.
@@ -541,7 +541,7 @@ See the [TTP contributor guide](../docs/guides/contribute-ttp.mdx).
 ## Validated configuration library sync
 
 Configuration implementations and articles are authored under `configs/` in
-cradle-lang/cradle-lib. Contributors import with
+cradle-lang/cradle-lib-config. Contributors import with
 `npm run library:new -- configuration <name> --from <folder> --generate-index`
 using the configuration template. `validate-configs.yml` exports the separate
 `website-configurations` artifact and requests `sync-config-library.yml` after
@@ -551,7 +551,7 @@ The receiver verifies workflow/repository/revision/artifact/freshness, imports
 only articles and commit-pinned module links, tests and builds the website, then
 opens/updates `configuration-library-sync`. It commits configuration `index.md`
 files and `library/configuration-library.json`. Implementation files remain in
-cradle-lib. Removed managed entries are drafted; manual configurations, TTPs,
+cradle-lib-config. Removed managed entries are drafted; manual configurations, TTPs,
 CVEs and scenarios are preserved. Existing configuration routes remain unchanged.
 
 Merge the receiver before the source automation, then review the generated content

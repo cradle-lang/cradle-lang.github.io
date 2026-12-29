@@ -30,7 +30,7 @@ export function mergeResources(libraryScenarios: LibraryScenario[], documents: D
     os: article.os,
     category: article.category,
     docUrl: article.docUrl,
-    sourceUrl: article.sourceUrl || `https://github.com/cradle-lang/cradle-lib/tree/main/configs/${encodeURIComponent(article.key)}`,
+    sourceUrl: article.sourceUrl || `https://github.com/cradle-lang/cradle-lib-config/tree/main/configs/${encodeURIComponent(article.key)}`,
     scenarios: libraryScenarios.filter(({parsed}) => parsed.instances.some(({configs}) => configs.includes(article.key))),
   })).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -48,8 +48,8 @@ export function mergeResources(libraryScenarios: LibraryScenario[], documents: D
       description: article.description,
       docUrl: article.docUrl,
       sourceUrl: article.sourceUrl || (type.toLowerCase() === 'cve'
-        ? `https://github.com/cradle-lang/cradle-lib-cve/tree/main/${encodeURIComponent(value)}`
-        : `https://github.com/cradle-lang/cradle-lib/tree/main/heuristics/${encodeURIComponent(type.toLowerCase())}/${encodeURIComponent(value)}`),
+        ? `https://github.com/cradle-lang/cradle-lib-heuristic/tree/main/${encodeURIComponent(value)}`
+        : `https://github.com/cradle-lang/cradle-lib-heuristic/tree/main/heuristics/${encodeURIComponent(type.toLowerCase())}/${encodeURIComponent(value)}`),
       usages,
       scenarios: libraryScenarios.filter((scenario) => usages.some((usage) => usage.scenario.id === scenario.id)),
     };

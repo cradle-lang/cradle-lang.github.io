@@ -334,8 +334,8 @@ have checkouts:
 
 ```sh
 git clone https://github.com/cradle-lang/cradle-lib.git .reference-cradle-lib
-git clone https://github.com/cradle-lang/cradle-lib-cve.git .reference-cradle-lib-cve
-npm run library:validate -- --library .reference-cradle-lib --cve-library .reference-cradle-lib-cve --scenario my-range
+git clone https://github.com/cradle-lang/cradle-lib-heuristic.git .reference-cradle-lib-heuristic
+npm run library:validate -- --library .reference-cradle-lib --cve-library .reference-cradle-lib-heuristic --scenario my-range
 ```
 
 Skip each clone if its folder already exists, or supply paths to your existing
